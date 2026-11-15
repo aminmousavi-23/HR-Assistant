@@ -7,6 +7,8 @@ from typing import TextIO
 import structlog
 from structlog.types import EventDict, Processor, WrappedLogger
 
+from hr_assistant.config.settings import LogFormat, Settings
+
 
 class _ManagedHandler(logging.StreamHandler[TextIO]):
     """Marker subclass so reconfiguring replaces only our own handler."""
@@ -65,7 +67,10 @@ def configure_logging(
     handler.setFormatter(
         structlog.stdlib.ProcessorFormatter(
             foreign_pre_chain=shared,
-            processors=[structlog.stdlib.ProcessorFormatter.remove_processors_meta, renderer],
+            processors=[
+                structlog.stdlib.ProcessorFormatter.remove_processors_meta,
+                renderer,
+            ],
         )
     )
 
@@ -74,3 +79,15 @@ def configure_logging(
         root.removeHandler(existing)
     root.addHandler(handler)
     root.setLevel(level)
+
+
+def configure_logging_from(settings: Settings) -> None:
+    """Configure logging from application settings (used by every process entrypoint)."""
+    configure_logging(
+        level=settings.log_level,
+        json_logs=settings.log_format is LogFormat.JSON,
+        static_fields={
+            "service": settings.service_name,
+            "environment": settings.environment.value,
+        },
+    )

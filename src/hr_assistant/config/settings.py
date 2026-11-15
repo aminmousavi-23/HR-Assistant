@@ -1,8 +1,8 @@
 from enum import StrEnum
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -21,7 +21,11 @@ class LogFormat(StrEnum):
 
 
 class Settings(BaseSettings):
-    """Application settings. Every field maps to an `HR_<NAME>` environment variable."""
+    """Application settings. Every field maps to an `HR_<NAME>` environment variable.
+
+    Hosts default to 127.0.0.1 (not `localhost`): on Windows `localhost` may resolve to IPv6
+    first, which adds a connection delay when the service only listens on IPv4.
+    """
 
     model_config = SettingsConfigDict(
         env_prefix="HR_",
@@ -36,10 +40,37 @@ class Settings(BaseSettings):
     log_level: LogLevel = "INFO"
     log_format: LogFormat = LogFormat.CONSOLE
 
+    # PostgreSQL (the same HR_POSTGRES_* variables are read by docker-compose.yml)
+    postgres_host: str = "127.0.0.1"
+    postgres_port: int = Field(default=5432, ge=1, le=65535)
+    postgres_user: str = "hr"
+    postgres_password: SecretStr = SecretStr("")
+    postgres_db: str = "hr_assistant"
+
+    # Redis (cache, rate limiting, job broker) and Qdrant (vector store)
+    redis_url: SecretStr = SecretStr("redis://127.0.0.1:6379/0")
+    qdrant_url: str = "http://127.0.0.1:6333"
+
+    # Ollama runs on the host (not in Docker) during development
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_embedding_model: str = "embeddinggemma"
+    ollama_chat_model: str = "gemma3:4b"
+
     @field_validator("log_level", mode="before")
     @classmethod
     def normalize_log_level(cls, value: object) -> object:
         return value.upper() if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def require_database_password_outside_local(self) -> Self:
+        shared_environment = self.environment in (
+            Environment.STAGING,
+            Environment.PRODUCTION,
+        )
+        if shared_environment and not self.postgres_password.get_secret_value():
+            msg = "HR_POSTGRES_PASSWORD must be set in staging and production"
+            raise ValueError(msg)
+        return self
 
 
 @lru_cache
