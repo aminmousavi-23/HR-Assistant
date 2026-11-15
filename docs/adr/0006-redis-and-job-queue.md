@@ -1,6 +1,6 @@
 # ADR-006: Redis for cache, rate limiting and job broker; Dramatiq for jobs
 
-- Status: Accepted (re-verify in Step 3)
+- Status: Accepted; the job library choice is superseded by [ADR-016](0016-taskiq-job-queue.md)
 - Date: 2026-11-15
 
 ## Context

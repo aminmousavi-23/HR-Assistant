@@ -6,7 +6,9 @@
 hr-assistant/
 ├── pyproject.toml            dependencies, tool configuration, architecture contracts
 ├── uv.lock                   exact resolved versions (commit it)
-├── Dockerfile                API image (compose wiring arrives in Steps 3 and 13)
+├── Dockerfile                API image (full app compose arrives in Step 13)
+├── docker-compose.yml        local infrastructure: PostgreSQL, Qdrant, Redis
+├── alembic.ini + migrations/ database migrations
 ├── docs/                     requirements, architecture, ADRs, this guide
 ├── src/hr_assistant/
 │   ├── domain/               entities and pure rules          (Steps 4-5)
@@ -14,11 +16,14 @@ hr-assistant/
 │   │   ├── ports/            Protocols the application needs  (grows every step)
 │   │   └── use_cases/        one class per action
 │   ├── infrastructure/       adapters implementing ports
+│   │   ├── postgres/         engine, ORM models, probe
+│   │   ├── redis/ qdrant/ ollama/   clients and probes
+│   │   └── queue/            Taskiq broker
 │   ├── interface/
 │   │   ├── api/              FastAPI app, routers, schemas
-│   │   └── worker/           background job entrypoints       (Step 5)
+│   │   └── worker/           background task handlers
 │   ├── config/               typed settings and logging
-│   └── bootstrap/            composition root (container, ASGI entrypoint)
+│   └── bootstrap/            composition root (container, asgi, worker, smoke_queue)
 └── tests/
     ├── unit/                 no I/O, fakes only
     └── integration/          real wiring or real services

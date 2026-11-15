@@ -37,7 +37,7 @@ flowchart TB
     svc[Services: TextNormalizer, ChunkingRules, CitationResolver]
   end
   subgraph INF[Infrastructure layer]
-    ad[Adapters: Ollama, Qdrant, SQLAlchemy, Redis, Dramatiq, PyMuPDF, python-docx]
+    ad[Adapters: Ollama, Qdrant, SQLAlchemy, Redis, Taskiq, PyMuPDF, python-docx]
   end
   IF --> APP --> DOM
   INF -. implements .-> ports

@@ -1,5 +1,7 @@
 # Architecture Decision Records
 
+ADRs are immutable: to change a decision, write a new ADR that supersedes the old one.
+
 | ADR | Title | Status |
 |---|---|---|
 | [001](0001-modular-monolith.md) | Modular monolith with API and worker processes | Accepted |
@@ -7,7 +9,7 @@
 | [003](0003-python-stack.md) | Python 3.12+ with FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, uv | Accepted |
 | [004](0004-qdrant-hybrid-store.md) | Qdrant for dense and sparse vectors with payload filters | Accepted |
 | [005](0005-postgresql-system-of-record.md) | PostgreSQL as system of record | Accepted |
-| [006](0006-redis-and-job-queue.md) | Redis for cache, rate limiting and job broker; Dramatiq for jobs | Accepted (re-verify in Step 3) |
+| [006](0006-redis-and-job-queue.md) | Redis for cache, rate limiting and job broker; Dramatiq for jobs | Accepted; the job library choice is superseded by [ADR-016](0016-taskiq-job-queue.md) |
 | [007](0007-ollama-native-adapters.md) | Ollama native HTTP API behind LLMClient and Embedder ports | Accepted |
 | [008](0008-embedding-and-index-versioning.md) | Embedding choice and versioned indexes | Accepted |
 | [009](0009-sparse-retrieval-persian.md) | Persian-aware sparse retrieval | Accepted (spike in Step 6) |
@@ -17,3 +19,6 @@
 | [013](0013-web-ui.md) | React single-page UI | Accepted (details in the API/UI step) |
 | [014](0014-observability.md) | OpenTelemetry and structured logging | Accepted (backend chosen in Step 12) |
 | [015](0015-evaluation-harness.md) | Framework-independent evaluation harness | Accepted (details in Steps 7 and 11) |
+| [016](0016-taskiq-job-queue.md) | Taskiq on Redis Streams for background jobs | Accepted (supersedes the job library part of ADR-006) |
+| [017](0017-single-redis-volatile-lru.md) | One Redis instance with the volatile-lru eviction policy | Accepted |
+| [018](0018-local-development-topology.md) | Local development topology on Windows | Accepted |
