@@ -1,0 +1,7 @@
+# Always use LF in the repository and on checkout. This avoids CRLF noise on Windows
+# and keeps `ruff format` and Docker builds consistent.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary

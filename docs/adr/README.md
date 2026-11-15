@@ -1,0 +1,19 @@
+# Architecture Decision Records
+
+| ADR | Title | Status |
+|---|---|---|
+| [001](0001-modular-monolith.md) | Modular monolith with API and worker processes | Accepted |
+| [002](0002-clean-architecture.md) | Clean Architecture with an enforced dependency rule | Accepted |
+| [003](0003-python-stack.md) | Python 3.12+ with FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, uv | Accepted |
+| [004](0004-qdrant-hybrid-store.md) | Qdrant for dense and sparse vectors with payload filters | Accepted |
+| [005](0005-postgresql-system-of-record.md) | PostgreSQL as system of record | Accepted |
+| [006](0006-redis-and-job-queue.md) | Redis for cache, rate limiting and job broker; Dramatiq for jobs | Accepted (re-verify in Step 3) |
+| [007](0007-ollama-native-adapters.md) | Ollama native HTTP API behind LLMClient and Embedder ports | Accepted |
+| [008](0008-embedding-and-index-versioning.md) | Embedding choice and versioned indexes | Accepted |
+| [009](0009-sparse-retrieval-persian.md) | Persian-aware sparse retrieval | Accepted (spike in Step 6) |
+| [010](0010-chunk-level-access-control.md) | Chunk-level access control enforced at retrieval | Accepted |
+| [011](0011-document-parsing.md) | Parsers behind a DocumentParser port | Accepted |
+| [012](0012-orchestrator-and-tool-seams.md) | Orchestrator and ToolRegistry seams | Accepted |
+| [013](0013-web-ui.md) | React single-page UI | Accepted (details in the API/UI step) |
+| [014](0014-observability.md) | OpenTelemetry and structured logging | Accepted (backend chosen in Step 12) |
+| [015](0015-evaluation-harness.md) | Framework-independent evaluation harness | Accepted (details in Steps 7 and 11) |
