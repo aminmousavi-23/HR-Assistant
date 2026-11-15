@@ -51,3 +51,27 @@ def test_readiness_is_503_when_a_dependency_is_down() -> None:
 
     assert response.status_code == 503
     assert response.json()["status"] == "down"
+
+
+def test_shutdown_callbacks_run_on_exit_even_if_one_fails() -> None:
+    calls: list[str] = []
+
+    async def first() -> None:
+        calls.append("first")
+
+    async def broken() -> None:
+        raise RuntimeError("boom")
+
+    async def last() -> None:
+        calls.append("last")
+
+    app = create_app(
+        settings=Settings(),
+        check_readiness=CheckReadiness(probes=(), clock=FixedClock()),
+        shutdown_callbacks=[first, broken, last],
+    )
+
+    with TestClient(app):
+        pass
+
+    assert calls == ["first", "last"]

@@ -15,8 +15,11 @@ def test_defaults() -> None:
     assert settings.log_format is LogFormat.CONSOLE
 
 
-def test_environment_variables_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_environment_variables_override_defaults(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("HR_ENVIRONMENT", "production")
+    monkeypatch.setenv("HR_POSTGRES_PASSWORD", "not-empty")  # required outside local
     monkeypatch.setenv("HR_LOG_FORMAT", "json")
 
     settings = Settings()
@@ -50,3 +53,34 @@ def test_get_settings_is_cached() -> None:
 
     assert get_settings() is get_settings()
     get_settings.cache_clear()
+
+
+def test_infrastructure_defaults_use_ipv4_loopback() -> None:
+    settings = Settings()
+
+    assert settings.postgres_host == "127.0.0.1"
+    assert settings.qdrant_url == "http://127.0.0.1:6333"
+    assert settings.ollama_base_url == "http://127.0.0.1:11434"
+    assert settings.ollama_chat_model == "gemma3:4b"
+
+
+def test_database_password_is_required_in_production(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("HR_ENVIRONMENT", "production")
+
+    with pytest.raises(ValidationError):
+        Settings()
+
+    monkeypatch.setenv("HR_POSTGRES_PASSWORD", "s3cret")
+    assert Settings().environment is Environment.PRODUCTION
+
+
+def test_secrets_are_masked_in_repr(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HR_POSTGRES_PASSWORD", "s3cret")
+    monkeypatch.setenv("HR_REDIS_URL", "redis://:topsecret@127.0.0.1:6379/0")
+
+    rendered = repr(Settings())
+
+    assert "s3cret" not in rendered
+    assert "topsecret" not in rendered

@@ -20,7 +20,15 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
 
 def test_composition_root_builds_a_working_app(client: TestClient) -> None:
     assert client.get("/health/live").status_code == 200
-    assert client.get("/health/ready").status_code == 200
+
+
+def test_readiness_reports_every_infrastructure_probe(client: TestClient) -> None:
+    # Works with or without the infrastructure running: 200 when everything is up, 503 otherwise.
+    response = client.get("/health/ready")
+
+    assert response.status_code in (200, 503)
+    names = {probe["name"] for probe in response.json()["probes"]}
+    assert names == {"postgres", "redis", "qdrant", "ollama"}
 
 
 def test_openapi_schema_is_served(client: TestClient) -> None:
