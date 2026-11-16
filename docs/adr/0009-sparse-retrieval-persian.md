@@ -1,6 +1,6 @@
 # ADR-009: Persian-aware sparse retrieval
 
-- Status: Accepted (spike in Step 6)
+- Status: Accepted (spike in Step 6); the tokenization library choice is superseded by [ADR-019](0019-pure-python-persian-text-pipeline.md)
 - Date: 2026-11-15
 
 ## Context

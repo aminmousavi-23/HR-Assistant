@@ -11,7 +11,7 @@ hr-assistant/
 ├── alembic.ini + migrations/ database migrations
 ├── docs/                     requirements, architecture, ADRs, this guide
 ├── src/hr_assistant/
-│   ├── domain/               entities and pure rules          (Steps 4-5)
+│   ├── domain/               pure rules: text/ (Step 4), entities (Step 5)
 │   ├── application/
 │   │   ├── ports/            Protocols the application needs  (grows every step)
 │   │   └── use_cases/        one class per action
