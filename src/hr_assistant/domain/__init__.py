@@ -4,5 +4,6 @@ Rules for this package:
 - Pure Python only. No web framework, no database client, no settings, no I/O.
 - Must not import from any other hr_assistant layer (enforced by import-linter).
 
-Intentionally empty in Step 2. Entities arrive in Steps 4-5.
+Contents so far: `text/` (Persian/English normalization, tokenization, language detection).
+Entities arrive in Step 5.
 """
