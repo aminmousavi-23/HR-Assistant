@@ -10,6 +10,7 @@ hr-assistant/
 ├── docker-compose.yml        local infrastructure: PostgreSQL, Qdrant, Redis
 ├── alembic.ini + migrations/ database migrations
 ├── docs/                     requirements, architecture, ADRs, this guide
+├── samples/corpus/           seven sample documents + manifest.json (all five formats)
 ├── src/hr_assistant/
 │   ├── domain/               pure rules: text/ (Step 4), entities (Step 5)
 │   ├── application/
@@ -18,7 +19,8 @@ hr-assistant/
 │   ├── infrastructure/       adapters implementing ports
 │   │   ├── postgres/         engine, ORM models, probe
 │   │   ├── redis/ qdrant/ ollama/   clients and probes
-│   │   └── queue/            Taskiq broker
+│   │   ├── parsers/ storage/ file parsers and the blob store
+│   │   └── queue/            Taskiq broker and job queue
 │   ├── interface/
 │   │   ├── api/              FastAPI app, routers, schemas
 │   │   └── worker/           background task handlers

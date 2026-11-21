@@ -14,7 +14,7 @@ ADRs are immutable: to change a decision, write a new ADR that supersedes the ol
 | [008](0008-embedding-and-index-versioning.md) | Embedding choice and versioned indexes | Accepted |
 | [009](0009-sparse-retrieval-persian.md) | Persian-aware sparse retrieval | Accepted (spike in Step 6); the tokenization library choice is superseded by [ADR-019](0019-pure-python-persian-text-pipeline.md) |
 | [010](0010-chunk-level-access-control.md) | Chunk-level access control enforced at retrieval | Accepted |
-| [011](0011-document-parsing.md) | Parsers behind a DocumentParser port | Accepted |
+| [011](0011-document-parsing.md) | Parsers behind a DocumentParser port | Superseded by [ADR-020](0020-document-parsing-libraries.md) |
 | [012](0012-orchestrator-and-tool-seams.md) | Orchestrator and ToolRegistry seams | Accepted |
 | [013](0013-web-ui.md) | React single-page UI | Accepted (details in the API/UI step) |
 | [014](0014-observability.md) | OpenTelemetry and structured logging | Accepted (backend chosen in Step 12) |
@@ -23,3 +23,5 @@ ADRs are immutable: to change a decision, write a new ADR that supersedes the ol
 | [017](0017-single-redis-volatile-lru.md) | One Redis instance with the volatile-lru eviction policy | Accepted |
 | [018](0018-local-development-topology.md) | Local development topology on Windows | Accepted |
 | [019](0019-pure-python-persian-text-pipeline.md) | Pure-Python Persian text pipeline in the domain layer | Accepted (supersedes the tokenization part of ADR-009) |
+| [020](0020-document-parsing-libraries.md) | Document parsing libraries, based on measured Persian PDF extraction | Accepted (supersedes ADR-011) |
+| [021](0021-chunk-identity-and-deduplication.md) | Chunk identity, content hashes and deduplication | Accepted (refines ADR-008) |

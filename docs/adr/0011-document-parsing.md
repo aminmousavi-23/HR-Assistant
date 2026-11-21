@@ -1,6 +1,6 @@
 # ADR-011: Parsers behind a DocumentParser port
 
-- Status: Accepted
+- Status: Superseded by [ADR-020](0020-document-parsing-libraries.md)
 - Date: 2026-11-15
 
 ## Context

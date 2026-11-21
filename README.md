@@ -11,7 +11,7 @@ English and get grounded answers with citations (document, section, page). It ru
 Ollama and is built with Clean Architecture so that every external dependency (LLM, embedder, vector
 store, reranker, cache, parser) can be swapped by configuration.
 
-Status: Step 4 (Persian text pipeline). PostgreSQL, Qdrant and Redis run in Docker Compose, migrations are in place,
+Status: Step 5 (ingestion pipeline). PostgreSQL, Qdrant and Redis run in Docker Compose, migrations are in place,
 the health API probes every dependency including Ollama, and a Taskiq worker skeleton exists.
 Ingestion, retrieval and generation arrive in later steps.
 
@@ -64,6 +64,7 @@ If Persian text appears garbled in the console, run `$env:PYTHONUTF8 = "1"` firs
 - [Repository guide](docs/02-repository-guide.md)
 - [Local infrastructure](docs/03-infrastructure.md)
 - [Persian text pipeline](docs/04-persian-text-pipeline.md)
+- [Ingestion pipeline](docs/05-ingestion.md)
 - [Architecture Decision Records](docs/adr/README.md)
 
 ---
@@ -77,7 +78,7 @@ If Persian text appears garbled in the console, run `$env:PYTHONUTF8 = "1"` firs
 اجرا می‌شود و با Clean Architecture ساخته شده است تا هر وابستگی خارجی (LLM، embedder، vector store، reranker،
 cache، parser) فقط با تغییر پیکربندی قابل تعویض باشد.
 
-وضعیت: گام ۴ (پردازش متن فارسی). PostgreSQL و Qdrant و Redis با Docker Compose اجرا می‌شوند، migrationها آماده‌اند،
+وضعیت: گام ۵ (pipeline ingestion). PostgreSQL و Qdrant و Redis با Docker Compose اجرا می‌شوند، migrationها آماده‌اند،
 API سلامت همه‌ی وابستگی‌ها از جمله Ollama را چک می‌کند و اسکلت worker با Taskiq وجود دارد.
 ingestion و retrieval و generation در گام‌های بعد اضافه می‌شوند.
 
@@ -119,6 +120,7 @@ uv run poe serve
 - [راهنمای repository](docs/02-repository-guide.md)
 - [زیرساخت محلی](docs/03-infrastructure.md)
 - [پردازش متن فارسی](docs/04-persian-text-pipeline.md)
+- [pipeline ingestion](docs/05-ingestion.md)
 - [ADRها](docs/adr/README.md)
 
 </div>
