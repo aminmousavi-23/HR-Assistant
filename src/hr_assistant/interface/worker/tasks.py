@@ -1,10 +1,16 @@
 """Background task handlers. They are plain async functions with no queue-library imports;
-`bootstrap/worker.py` registers them on the broker. Every handler must be idempotent
+`bootstrap/container.py` registers them on the broker. Every handler must be idempotent
 because Redis Streams delivery is at-least-once."""
 
 from typing import Any
+from uuid import UUID
 
 from taskiq import AsyncBroker
+
+from hr_assistant.application.use_cases.process_document_version import ProcessDocumentVersion
+
+PING_TASK = "system.ping"
+PROCESS_VERSION_TASK = "ingestion.process_version"
 
 
 async def ping() -> str:
@@ -12,8 +18,16 @@ async def ping() -> str:
     return "pong"
 
 
-def register_tasks(broker: AsyncBroker) -> dict[str, Any]:
-    """Register all handlers and return the task handles by name (used by the smoke test)."""
+def register_tasks(
+    broker: AsyncBroker, *, process_document_version: ProcessDocumentVersion
+) -> dict[str, Any]:
+    """Register all handlers and return the task handles by name."""
+
+    async def process_version(version_id: str) -> str:
+        result = await process_document_version.execute(UUID(version_id))
+        return result.status.value
+
     return {
-        "system.ping": broker.register_task(ping, task_name="system.ping"),
+        PING_TASK: broker.register_task(ping, task_name=PING_TASK),
+        PROCESS_VERSION_TASK: broker.register_task(process_version, task_name=PROCESS_VERSION_TASK),
     }

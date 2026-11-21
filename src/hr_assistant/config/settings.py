@@ -1,5 +1,6 @@
 from enum import StrEnum
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal, Self
 
 from pydantic import Field, SecretStr, field_validator, model_validator
@@ -56,6 +57,13 @@ class Settings(BaseSettings):
     ollama_embedding_model: str = "embeddinggemma"
     ollama_chat_model: str = "gemma3:4b"
 
+    # Ingestion: raw uploaded files and chunk sizes (in words; see `calibrate_tokens`)
+    blob_store_path: Path = Path("data/blobs")
+    chunk_target_words: int = Field(default=200, ge=20)
+    chunk_max_words: int = Field(default=300, ge=20)
+    chunk_overlap_words: int = Field(default=30, ge=0)
+    chunk_min_words: int = Field(default=30, ge=1)
+
     @field_validator("log_level", mode="before")
     @classmethod
     def normalize_log_level(cls, value: object) -> object:
@@ -63,10 +71,7 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def require_database_password_outside_local(self) -> Self:
-        shared_environment = self.environment in (
-            Environment.STAGING,
-            Environment.PRODUCTION,
-        )
+        shared_environment = self.environment in (Environment.STAGING, Environment.PRODUCTION)
         if shared_environment and not self.postgres_password.get_secret_value():
             msg = "HR_POSTGRES_PASSWORD must be set in staging and production"
             raise ValueError(msg)

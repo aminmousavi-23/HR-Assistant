@@ -9,6 +9,7 @@ from sqlalchemy.engine import URL, Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from hr_assistant.config.settings import get_settings
+from hr_assistant.infrastructure.postgres import document_models  # noqa: F401
 from hr_assistant.infrastructure.postgres.engine import build_database_url
 from hr_assistant.infrastructure.postgres.models import Base
 

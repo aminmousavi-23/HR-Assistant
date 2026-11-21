@@ -1,0 +1,68 @@
+{
+  "documents": [
+    {
+      "file": "leave-policy-v1.md",
+      "document_key": "leave-policy",
+      "title": "سیاست مرخصی کارکنان",
+      "doc_type": "policy",
+      "department": "HR",
+      "access_level": "all_employees",
+      "version_label": "1.0",
+      "effective_from": "2025-01-01",
+      "effective_to": "2025-12-31"
+    },
+    {
+      "file": "leave-policy-v2.md",
+      "document_key": "leave-policy",
+      "title": "سیاست مرخصی کارکنان",
+      "doc_type": "policy",
+      "department": "HR",
+      "access_level": "all_employees",
+      "version_label": "2.0",
+      "effective_from": "2026-01-01"
+    },
+    {
+      "file": "remote-work-policy.html",
+      "document_key": "remote-work-policy",
+      "title": "سیاست دورکاری",
+      "doc_type": "policy",
+      "department": "HR",
+      "version_label": "1.0",
+      "effective_from": "2026-01-01"
+    },
+    {
+      "file": "code-of-conduct.txt",
+      "document_key": "code-of-conduct",
+      "title": "منشور رفتار حرفه‌ای",
+      "doc_type": "handbook",
+      "department": "HR",
+      "version_label": "1.0"
+    },
+    {
+      "file": "onboarding-guide.docx",
+      "document_key": "onboarding-guide",
+      "title": "راهنمای ورود کارکنان جدید",
+      "doc_type": "procedure",
+      "department": "HR",
+      "version_label": "1.0"
+    },
+    {
+      "file": "expense-policy.pdf",
+      "document_key": "expense-policy",
+      "title": "سیاست هزینه‌های ماموریت",
+      "doc_type": "policy",
+      "department": "Finance",
+      "version_label": "1.0",
+      "effective_from": "2026-01-01"
+    },
+    {
+      "file": "performance-review-guide.md",
+      "document_key": "performance-review-guide",
+      "title": "راهنمای ارزیابی عملکرد برای مدیران",
+      "doc_type": "procedure",
+      "department": "HR",
+      "access_level": "managers",
+      "version_label": "1.0"
+    }
+  ]
+}
