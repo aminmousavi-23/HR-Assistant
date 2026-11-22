@@ -33,18 +33,11 @@ from hr_assistant.interface.worker.tasks import PROCESS_VERSION_TASK
 _UNFINISHED = {VersionStatus.PENDING, VersionStatus.PROCESSING, VersionStatus.FAILED}
 
 
-async def _run(manifest: Path, *, inline: bool, retry: bool) -> int:
+async def _run(manifest: Path, *, inline: bool, retry: bool, index: bool) -> int:
     settings = get_settings()
     configure_logging_from(settings)
-    content = await asyncio.to_thread(
-        manifest.read_text,
-        encoding="utf-8",
-    )
-
-    entries = parse_manifest(
-        json.loads(content),
-        manifest.parent,
-    )
+    manifest_text = await asyncio.to_thread(manifest.read_text, encoding="utf-8")
+    entries = parse_manifest(json.loads(manifest_text), manifest.parent)
     container = build_container(settings)
     out = sys.stdout
     failures = 0
@@ -57,7 +50,7 @@ async def _run(manifest: Path, *, inline: bool, retry: bool) -> int:
                 command = RegisterDocumentCommand(
                     document_key=entry.document_key,
                     filename=entry.path.name,
-                    content=entry.path.read_bytes(),
+                    content=await asyncio.to_thread(entry.path.read_bytes),
                     metadata=entry.metadata,
                 )
                 result = await container.register_document_version.execute(
@@ -74,11 +67,16 @@ async def _run(manifest: Path, *, inline: bool, retry: bool) -> int:
                 retry and result.status in _UNFINISHED
             )
             if inline and wants_processing:
-                processed = await container.process_document_version.execute(result.version_id)
+                processed = await container.process_document_version.execute(
+                    result.version_id, enqueue_indexing=False
+                )
                 line += f" -> {processed.status.value}, {processed.chunk_count} chunks"
                 if processed.error:
                     failures += 1
                     line += f" ({processed.error})"
+                elif index:
+                    indexed = await container.index_document_version.execute(result.version_id)
+                    line += f" -> indexed ({indexed.embedded_new} new embeddings)"
             elif retry and not inline and wants_processing:
                 task = container.tasks[PROCESS_VERSION_TASK]
                 await task.kiq(version_id=str(result.version_id))
@@ -97,8 +95,9 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--inline", action="store_true", help="process immediately, no worker")
     parser.add_argument("--retry", action="store_true", help="reprocess unfinished versions")
+    parser.add_argument("--index", action="store_true", help="with --inline: also embed and index")
     args = parser.parse_args()
-    return asyncio.run(_run(args.manifest, inline=args.inline, retry=args.retry))
+    return asyncio.run(_run(args.manifest, inline=args.inline, retry=args.retry, index=args.index))
 
 
 if __name__ == "__main__":

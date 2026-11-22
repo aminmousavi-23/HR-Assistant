@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from types import TracebackType
 from typing import Self
 from uuid import UUID
@@ -54,6 +54,24 @@ def _to_version(model: DocumentVersionModel) -> DocumentVersion:
         warnings=tuple(model.warnings),
         error=model.error,
         processed_at=model.processed_at,
+        index_collection=model.index_collection,
+        indexed_at=model.indexed_at,
+    )
+
+
+def _chunk_to_domain(model: ChunkModel) -> Chunk:
+    return Chunk(
+        id=model.id,
+        version_id=model.version_id,
+        ordinal=model.ordinal,
+        text=model.text,
+        normalized_text=model.normalized_text,
+        content_hash=model.content_hash,
+        section_path=tuple(model.section_path),
+        page_start=model.page_start,
+        page_end=model.page_end,
+        language=Language(model.language),
+        word_count=model.word_count,
     )
 
 
@@ -82,6 +100,8 @@ def _apply_version(model: DocumentVersionModel, version: DocumentVersion) -> Non
     model.error = version.error
     model.created_at = version.created_at
     model.processed_at = version.processed_at
+    model.index_collection = version.index_collection
+    model.indexed_at = version.indexed_at
 
 
 class SqlDocumentRepository:
@@ -93,6 +113,10 @@ class SqlDocumentRepository:
             select(DocumentModel).where(DocumentModel.document_key == document_key)
         )
         model = result.scalar_one_or_none()
+        return _to_document(model) if model else None
+
+    async def get_document(self, document_id: UUID) -> Document | None:
+        model = await self._session.get(DocumentModel, document_id)
         return _to_document(model) if model else None
 
     async def add(self, document: Document) -> None:
@@ -130,6 +154,24 @@ class SqlDocumentRepository:
         model = result.scalar_one_or_none()
         return _to_version(model) if model else None
 
+    async def list_versions(
+        self,
+        *,
+        document_id: UUID | None = None,
+        statuses: Collection[VersionStatus] | None = None,
+    ) -> list[DocumentVersion]:
+        statement = select(DocumentVersionModel).order_by(
+            DocumentVersionModel.document_id, DocumentVersionModel.version_number
+        )
+        if document_id is not None:
+            statement = statement.where(DocumentVersionModel.document_id == document_id)
+        if statuses is not None:
+            statement = statement.where(
+                DocumentVersionModel.status.in_([status.value for status in statuses])
+            )
+        result = await self._session.execute(statement)
+        return [_to_version(model) for model in result.scalars()]
+
     async def find_by_checksum(self, checksum: str) -> tuple[Document, DocumentVersion] | None:
         result = await self._session.execute(
             select(DocumentVersionModel, DocumentModel)
@@ -160,12 +202,20 @@ class SqlChunkRepository:
                 section_path=list(chunk.section_path),
                 page_start=chunk.page_start,
                 page_end=chunk.page_end,
-                language=Language(chunk.language).value,
+                language=chunk.language.value,
                 word_count=chunk.word_count,
             )
             for chunk in chunks
         )
         await self._session.flush()
+
+    async def list_for_version(self, version_id: UUID) -> list[Chunk]:
+        result = await self._session.execute(
+            select(ChunkModel)
+            .where(ChunkModel.version_id == version_id)
+            .order_by(ChunkModel.ordinal)
+        )
+        return [_chunk_to_domain(model) for model in result.scalars()]
 
     async def count_for_version(self, version_id: UUID) -> int:
         result = await self._session.execute(

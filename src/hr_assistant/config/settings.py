@@ -56,6 +56,14 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_embedding_model: str = "embeddinggemma"
     ollama_chat_model: str = "gemma3:4b"
+    ollama_embedding_dimensions: int = Field(default=768, ge=8)
+    ollama_embedding_context: int = Field(default=2048, ge=128)
+    ollama_keep_alive: str = "10m"
+
+    # Indexing
+    qdrant_live_alias: str = "hr_chunks_live"
+    index_embedding_batch_size: int = Field(default=8, ge=1)
+    sparse_avg_length: float = Field(default=120.0, gt=0)
 
     # Ingestion: raw uploaded files and chunk sizes (in words; see `calibrate_tokens`)
     blob_store_path: Path = Path("data/blobs")

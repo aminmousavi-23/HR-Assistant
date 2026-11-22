@@ -12,6 +12,7 @@ from hr_assistant.application.errors import (
 from hr_assistant.application.parser_registry import ParserRegistry
 from hr_assistant.application.ports.blob_store import BlobStore
 from hr_assistant.application.ports.clock import Clock
+from hr_assistant.application.ports.job_queue import JobQueue
 from hr_assistant.application.ports.repositories import UnitOfWork
 from hr_assistant.domain.documents import (
     ChunkingConfig,
@@ -53,14 +54,16 @@ class ProcessDocumentVersion:
         parsers: ParserRegistry,
         clock: Clock,
         chunking: ChunkingConfig,
+        job_queue: JobQueue,
     ) -> None:
         self._uow_factory = uow_factory
         self._blob_store = blob_store
         self._parsers = parsers
         self._clock = clock
         self._chunking = chunking
+        self._job_queue = job_queue
 
-    async def execute(self, version_id: UUID) -> ProcessingResult:
+    async def execute(self, version_id: UUID, *, enqueue_indexing: bool = True) -> ProcessingResult:
         async with self._uow_factory() as uow:
             version = await uow.documents.get_version(version_id)
             if version is None:
@@ -101,6 +104,8 @@ class ProcessDocumentVersion:
             await uow.chunks.replace_for_version(version.id, result.chunks)
             await uow.documents.update_version(done)
             await uow.commit()
+        if enqueue_indexing:
+            await self._job_queue.enqueue_index_version(version.id)
         return ProcessingResult(
             version.id, VersionStatus.CHUNKED, len(result.chunks), result.duplicates_dropped
         )

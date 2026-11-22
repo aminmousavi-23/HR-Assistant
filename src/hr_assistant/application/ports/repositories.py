@@ -1,13 +1,15 @@
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from types import TracebackType
 from typing import Protocol, Self
 from uuid import UUID
 
-from hr_assistant.domain.documents import Chunk, Document, DocumentVersion
+from hr_assistant.domain.documents import Chunk, Document, DocumentVersion, VersionStatus
 
 
 class DocumentRepository(Protocol):
     async def get_by_key(self, document_key: str) -> Document | None: ...
+
+    async def get_document(self, document_id: UUID) -> Document | None: ...
 
     async def add(self, document: Document) -> None: ...
 
@@ -21,6 +23,15 @@ class DocumentRepository(Protocol):
         """The version with the highest version number, or None."""
         ...
 
+    async def list_versions(
+        self,
+        *,
+        document_id: UUID | None = None,
+        statuses: Collection[VersionStatus] | None = None,
+    ) -> list[DocumentVersion]:
+        """Versions ordered by (document, version number), optionally filtered."""
+        ...
+
     async def find_by_checksum(self, checksum: str) -> tuple[Document, DocumentVersion] | None:
         """Any registered version whose raw file has this SHA-256 checksum."""
         ...
@@ -29,6 +40,10 @@ class DocumentRepository(Protocol):
 class ChunkRepository(Protocol):
     async def replace_for_version(self, version_id: UUID, chunks: Sequence[Chunk]) -> None:
         """Delete the version's existing chunks and store the new ones (idempotent)."""
+        ...
+
+    async def list_for_version(self, version_id: UUID) -> list[Chunk]:
+        """The version's chunks ordered by ordinal."""
         ...
 
     async def count_for_version(self, version_id: UUID) -> int: ...

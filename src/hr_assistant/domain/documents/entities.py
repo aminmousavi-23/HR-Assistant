@@ -43,3 +43,5 @@ class DocumentVersion:
     warnings: tuple[str, ...] = ()
     error: str | None = None
     processed_at: datetime | None = None
+    index_collection: str | None = None  # collection that holds this version's vectors
+    indexed_at: datetime | None = None

@@ -1,8 +1,4 @@
-from collections.abc import Sequence
-from dataclasses import dataclass, field, replace
-from datetime import UTC, datetime
-from types import TracebackType
-from typing import Self
+from dataclasses import replace
 from uuid import UUID
 
 import pytest
@@ -12,182 +8,9 @@ from hr_assistant.application.errors import (
     UnsupportedFileTypeError,
     VersionNotFoundError,
 )
-from hr_assistant.application.parser_registry import ParserRegistry
-from hr_assistant.application.use_cases.process_document_version import ProcessDocumentVersion
-from hr_assistant.application.use_cases.register_document_version import (
-    RegisterDocumentCommand,
-    RegisterDocumentVersion,
-    RegistrationOutcome,
-)
-from hr_assistant.domain.documents import (
-    Block,
-    BlockKind,
-    Chunk,
-    ChunkingConfig,
-    DocType,
-    Document,
-    DocumentMetadata,
-    DocumentVersion,
-    ParsedDocument,
-    VersionStatus,
-)
-
-NOW = datetime(2026, 11, 17, 9, 0, tzinfo=UTC)
-METADATA = DocumentMetadata(title="Leave policy", doc_type=DocType.POLICY, department="HR")
-
-
-class FixedClock:
-    def now(self) -> datetime:
-        return NOW
-
-
-@dataclass
-class Store:
-    documents: dict[UUID, Document] = field(default_factory=dict)
-    versions: dict[UUID, DocumentVersion] = field(default_factory=dict)
-    chunks: dict[UUID, list[Chunk]] = field(default_factory=dict)
-    blobs: dict[str, bytes] = field(default_factory=dict)
-    queued: list[UUID] = field(default_factory=list)
-
-
-class FakeDocuments:
-    def __init__(self, store: Store) -> None:
-        self._s = store
-
-    async def get_by_key(self, document_key: str) -> Document | None:
-        return next((d for d in self._s.documents.values() if d.document_key == document_key), None)
-
-    async def add(self, document: Document) -> None:
-        self._s.documents[document.id] = document
-
-    async def add_version(self, version: DocumentVersion) -> None:
-        self._s.versions[version.id] = version
-
-    async def update_version(self, version: DocumentVersion) -> None:
-        self._s.versions[version.id] = version
-
-    async def get_version(self, version_id: UUID) -> DocumentVersion | None:
-        return self._s.versions.get(version_id)
-
-    async def latest_version(self, document_id: UUID) -> DocumentVersion | None:
-        versions = [v for v in self._s.versions.values() if v.document_id == document_id]
-        return max(versions, key=lambda v: v.version_number, default=None)
-
-    async def find_by_checksum(self, checksum: str) -> tuple[Document, DocumentVersion] | None:
-        for version in self._s.versions.values():
-            if version.checksum == checksum:
-                return self._s.documents[version.document_id], version
-        return None
-
-
-class FakeChunks:
-    def __init__(self, store: Store) -> None:
-        self._s = store
-
-    async def replace_for_version(self, version_id: UUID, chunks: Sequence[Chunk]) -> None:
-        self._s.chunks[version_id] = list(chunks)
-
-    async def count_for_version(self, version_id: UUID) -> int:
-        return len(self._s.chunks.get(version_id, []))
-
-
-class FakeUow:
-    def __init__(self, store: Store) -> None:
-        self.documents = FakeDocuments(store)
-        self.chunks = FakeChunks(store)
-
-    async def __aenter__(self) -> Self:
-        return self
-
-    async def __aexit__(
-        self,
-        exc_type: type[BaseException] | None,
-        exc: BaseException | None,
-        traceback: TracebackType | None,
-    ) -> None:
-        return None
-
-    async def commit(self) -> None:
-        return None
-
-
-class FakeBlobStore:
-    def __init__(self, store: Store) -> None:
-        self._s = store
-
-    async def put(self, key: str, content: bytes) -> None:
-        self._s.blobs[key] = content
-
-    async def get(self, key: str) -> bytes:
-        return self._s.blobs[key]
-
-
-class FakeQueue:
-    def __init__(self, store: Store) -> None:
-        self._s = store
-
-    async def enqueue_process_version(self, version_id: UUID) -> None:
-        self._s.queued.append(version_id)
-
-
-@dataclass
-class StubParser:
-    name: str = "stub"
-    extensions: frozenset[str] = frozenset({".md", ".txt"})
-    calls: int = 0
-    error: Exception | None = None
-    blocks: tuple[Block, ...] = (
-        Block(BlockKind.HEADING, "Leave", 1),
-        Block(BlockKind.PARAGRAPH, "Employees receive twenty six days of annual leave."),
-    )
-
-    def parse(self, content: bytes, *, filename: str) -> ParsedDocument:
-        self.calls += 1
-        if self.error is not None:
-            raise self.error
-        return ParsedDocument(self.blocks, self.name, warnings=("stub-warning",))
-
-
-@dataclass
-class World:
-    store: Store
-    parser: StubParser
-    register: RegisterDocumentVersion
-    process: ProcessDocumentVersion
-
-
-def make_world() -> World:
-    store = Store()
-    parser = StubParser()
-    registry = ParserRegistry([parser])
-
-    def uow_factory() -> FakeUow:
-        return FakeUow(store)
-
-    return World(
-        store=store,
-        parser=parser,
-        register=RegisterDocumentVersion(
-            uow_factory=uow_factory,
-            blob_store=FakeBlobStore(store),
-            parsers=registry,
-            job_queue=FakeQueue(store),
-            clock=FixedClock(),
-        ),
-        process=ProcessDocumentVersion(
-            uow_factory=uow_factory,
-            blob_store=FakeBlobStore(store),
-            parsers=registry,
-            clock=FixedClock(),
-            chunking=ChunkingConfig(),
-        ),
-    )
-
-
-def command(
-    content: bytes = b"# Leave\n\nv1", key: str = "leave-policy", name: str = "leave.md"
-) -> RegisterDocumentCommand:
-    return RegisterDocumentCommand(key, name, content, METADATA)
+from hr_assistant.application.use_cases.register_document_version import RegistrationOutcome
+from hr_assistant.domain.documents import VersionStatus
+from tests.unit.application.world import command, make_world
 
 
 async def test_register_creates_a_pending_version_and_queues_a_job() -> None:
@@ -271,6 +94,16 @@ async def test_processing_stores_chunks_and_marks_the_version_chunked() -> None:
     assert version.chunker_version
     assert version.warnings == ("stub-warning",)
     assert world.store.chunks[registered.version_id][0].section_path == ("Leave",)
+    assert world.store.index_queued == [registered.version_id]
+
+
+async def test_indexing_is_not_queued_when_processing_inline() -> None:
+    world = make_world()
+    registered = await world.register.execute(command(), enqueue=False)
+
+    await world.process.execute(registered.version_id, enqueue_indexing=False)
+
+    assert world.store.index_queued == []
 
 
 async def test_processing_twice_does_not_parse_twice() -> None:
