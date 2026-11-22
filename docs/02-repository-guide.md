@@ -12,7 +12,7 @@ hr-assistant/
 ├── docs/                     requirements, architecture, ADRs, this guide
 ├── samples/corpus/           seven sample documents + manifest.json (all five formats)
 ├── src/hr_assistant/
-│   ├── domain/               pure rules: text/ (Step 4), entities (Step 5)
+│   ├── domain/               pure rules: text/, documents/, indexing/, access
 │   ├── application/
 │   │   ├── ports/            Protocols the application needs  (grows every step)
 │   │   └── use_cases/        one class per action
@@ -20,6 +20,7 @@ hr-assistant/
 │   │   ├── postgres/         engine, ORM models, probe
 │   │   ├── redis/ qdrant/ ollama/   clients and probes
 │   │   ├── parsers/ storage/ file parsers and the blob store
+│   │   ├── ollama/ qdrant/  embedder, hybrid index, payload and filters
 │   │   └── queue/            Taskiq broker and job queue
 │   ├── interface/
 │   │   ├── api/              FastAPI app, routers, schemas
