@@ -75,7 +75,7 @@ def test_the_shipped_sample_manifest_is_valid_and_points_to_existing_files() -> 
 
     entries = parse_manifest(json.loads(manifest.read_text(encoding="utf-8")), manifest.parent)
 
-    assert len(entries) == 7
+    assert len(entries) == 8
     assert all(entry.path.exists() for entry in entries)
     keys = [e.document_key for e in entries]
     assert keys.count("leave-policy") == 2  # two versions of one document

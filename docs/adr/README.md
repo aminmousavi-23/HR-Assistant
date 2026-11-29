@@ -28,3 +28,4 @@ ADRs are immutable: to change a decision, write a new ADR that supersedes the ol
 | [022](0022-index-profile-and-live-alias.md) | Index profile, versioned collections and a live alias | Accepted (refines ADR-008) |
 | [023](0023-version-activation-and-validity-windows.md) | Version activation with validity windows | Accepted |
 | [024](0024-sparse-vectors-and-hybrid-fusion.md) | Sparse keyword vectors and reciprocal rank fusion in Qdrant | Accepted (supersedes the open question in ADR-009; Qdrant native BM25 still to be compared in Step 8) |
+| [025](0025-evidence-based-retrieval-evaluation.md) | Evidence-based relevance judging for retrieval evaluation | Accepted (retrieval only; generation metrics follow in Step 11) |

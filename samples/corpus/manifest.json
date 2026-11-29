@@ -63,6 +63,16 @@
       "department": "HR",
       "access_level": "managers",
       "version_label": "1.0"
+    },
+    {
+      "file": "health-insurance-faq-en.md",
+      "document_key": "health-insurance-faq",
+      "title": "Health Insurance FAQ",
+      "doc_type": "faq",
+      "department": "HR",
+      "access_level": "all_employees",
+      "version_label": "1.0",
+      "effective_from": "2026-01-01"
     }
   ]
 }

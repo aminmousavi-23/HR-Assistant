@@ -4,7 +4,12 @@ from uuid import UUID
 
 from qdrant_client import AsyncQdrantClient, models
 
-from hr_assistant.application.ports.chunk_index import IndexedChunk, SearchHit, SearchQuery
+from hr_assistant.application.ports.chunk_index import (
+    IndexedChunk,
+    SearchHit,
+    SearchMode,
+    SearchQuery,
+)
 from hr_assistant.domain.indexing import IndexProfile
 from hr_assistant.infrastructure.qdrant.filters import access_filter, by_field
 from hr_assistant.infrastructure.qdrant.payload import (
@@ -117,30 +122,47 @@ class QdrantChunkIndex:
 
     async def search(self, query: SearchQuery) -> list[SearchHit]:
         flt = access_filter(query.principal, query.today)
-        prefetch = [
-            models.Prefetch(
-                query=list(query.dense), using=DENSE, filter=flt, limit=query.candidates
-            )
-        ]
-        if not query.sparse.is_empty:
-            prefetch.append(
-                models.Prefetch(
-                    query=models.SparseVector(
-                        indices=list(query.sparse.indices), values=list(query.sparse.values)
-                    ),
-                    using=SPARSE,
-                    filter=flt,
-                    limit=query.candidates,
-                )
-            )
-        response = await self._client.query_points(
-            collection_name=self._alias,
-            prefetch=prefetch,
-            query=models.FusionQuery(fusion=models.Fusion.RRF),
-            query_filter=flt,
-            limit=query.limit,
-            with_payload=True,
+        sparse = models.SparseVector(
+            indices=list(query.sparse.indices), values=list(query.sparse.values)
         )
+        if query.mode is SearchMode.DENSE:
+            response = await self._client.query_points(
+                collection_name=self._alias,
+                query=list(query.dense),
+                using=DENSE,
+                query_filter=flt,
+                limit=query.limit,
+                with_payload=True,
+            )
+        elif query.mode is SearchMode.SPARSE:
+            if query.sparse.is_empty:
+                return []
+            response = await self._client.query_points(
+                collection_name=self._alias,
+                query=sparse,
+                using=SPARSE,
+                query_filter=flt,
+                limit=query.limit,
+                with_payload=True,
+            )
+        else:
+            prefetch = [
+                models.Prefetch(
+                    query=list(query.dense), using=DENSE, filter=flt, limit=query.candidates
+                )
+            ]
+            if not query.sparse.is_empty:
+                prefetch.append(
+                    models.Prefetch(query=sparse, using=SPARSE, filter=flt, limit=query.candidates)
+                )
+            response = await self._client.query_points(
+                collection_name=self._alias,
+                prefetch=prefetch,
+                query=models.FusionQuery(fusion=models.Fusion.RRF),
+                query_filter=flt,
+                limit=query.limit,
+                with_payload=True,
+            )
         return [
             hit_from_payload(point.payload, point.score)
             for point in response.points

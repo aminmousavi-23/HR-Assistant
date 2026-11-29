@@ -1,12 +1,22 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
+from enum import StrEnum
 from typing import Protocol
 from uuid import UUID
 
 from hr_assistant.domain.access import AclSpec, Principal
 from hr_assistant.domain.documents import Chunk
 from hr_assistant.domain.indexing import IndexProfile, SparseVector
+
+
+class SearchMode(StrEnum):
+    """Which retrievers run. `dense` and `sparse` return raw similarity scores (useful for
+    thresholds and for comparing retrievers); `hybrid` fuses both with rank fusion."""
+
+    HYBRID = "hybrid"
+    DENSE = "dense"
+    SPARSE = "sparse"
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +49,7 @@ class SearchQuery:
     today: date
     limit: int = 8
     candidates: int = 40  # per retriever (dense and sparse) before rank fusion
+    mode: SearchMode = SearchMode.HYBRID
 
 
 @dataclass(frozen=True, slots=True)

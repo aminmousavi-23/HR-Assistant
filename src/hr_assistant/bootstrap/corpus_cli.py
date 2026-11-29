@@ -16,6 +16,7 @@ import asyncio
 import sys
 
 from hr_assistant.application.errors import IngestionError
+from hr_assistant.application.ports.chunk_index import SearchMode
 from hr_assistant.application.use_cases.search_chunks import SearchRequest
 from hr_assistant.bootstrap.container import Container, build_container
 from hr_assistant.config.logging import configure_logging_from
@@ -84,9 +85,11 @@ async def _delete(container: Container, key: str) -> int:
     return 0
 
 
-async def _search(container: Container, query: str, role: Role, department: str, limit: int) -> int:
+async def _search(
+    container: Container, query: str, role: Role, department: str, limit: int, mode: SearchMode
+) -> int:
     hits = await container.search_chunks.execute(
-        SearchRequest(query, Principal(role, department), limit)
+        SearchRequest(query, Principal(role, department), limit, mode)
     )
     if not hits:
         _out.write("no results\n")
@@ -116,7 +119,12 @@ async def _run(args: argparse.Namespace) -> int:
                 return await _delete(container, args.key)
             case _:
                 return await _search(
-                    container, args.query, Role(args.role), args.department, args.limit
+                    container,
+                    args.query,
+                    Role(args.role),
+                    args.department,
+                    args.limit,
+                    SearchMode(args.mode),
                 )
     except IngestionError as exc:
         _out.write(f"ERROR: {exc}\n")
@@ -140,6 +148,7 @@ def main() -> int:
     search.add_argument("--role", choices=[role.value for role in Role], default="employee")
     search.add_argument("--department", default="HR")
     search.add_argument("--limit", type=int, default=5)
+    search.add_argument("--mode", choices=[m.value for m in SearchMode], default="hybrid")
     return asyncio.run(_run(parser.parse_args()))
 
 

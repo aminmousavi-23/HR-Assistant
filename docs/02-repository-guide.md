@@ -10,9 +10,10 @@ hr-assistant/
 ├── docker-compose.yml        local infrastructure: PostgreSQL, Qdrant, Redis
 ├── alembic.ini + migrations/ database migrations
 ├── docs/                     requirements, architecture, ADRs, this guide
-├── samples/corpus/           seven sample documents + manifest.json (all five formats)
+├── samples/corpus/           eight sample documents + manifest.json (all five formats)
+├── eval/                     golden dataset (v0.jsonl) and metric thresholds
 ├── src/hr_assistant/
-│   ├── domain/               pure rules: text/, documents/, indexing/, access
+│   ├── domain/               pure rules: text/, documents/, indexing/, evaluation/, access
 │   ├── application/
 │   │   ├── ports/            Protocols the application needs  (grows every step)
 │   │   └── use_cases/        one class per action

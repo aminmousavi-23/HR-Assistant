@@ -1,0 +1,6 @@
+{
+  "hit@5_min": 0.85,
+  "mrr_min": 0.6,
+  "acl_violations_max": 0,
+  "stale_hits_max": 0
+}

@@ -63,7 +63,7 @@ uv run python -m hr_assistant.bootstrap.ingest_cli samples/corpus/manifest.json
 uv run python -m hr_assistant.bootstrap.ingest_cli samples/corpus/manifest.json --inline --retry
 ```
 
-Expected: seven files registered, `leave-policy` becomes versions 1 and 2, every version `chunked`.
+Expected: eight files registered, `leave-policy` becomes versions 1 and 2, every version `chunked`.
 The PDF carries a `pdf-persian` warning. Inspect the result in PostgreSQL:
 
 ```powershell
