@@ -1,26 +1,26 @@
 {
  "label": "baseline",
  "mode": "hybrid",
- "created_at": "2026-12-01T07:40:31.675916+00:00",
+ "created_at": "2026-12-01T07:49:12.847390+00:00",
  "dataset": "v0.jsonl",
  "dataset_fingerprint": "98b96be6600a",
  "summary": {
-  "hit@1": 0.4594594594594595,
-  "recall@1": 0.4594594594594595,
-  "hit@3": 0.5675675675675675,
-  "recall@3": 0.5675675675675675,
-  "hit@5": 0.5945945945945946,
-  "recall@5": 0.5945945945945946,
-  "hit@10": 0.5945945945945946,
-  "recall@10": 0.5945945945945946,
-  "mrr": 0.5202702702702703,
-  "ndcg@5": 0.5288525071655319,
+  "hit@1": 0.7297297297297297,
+  "recall@1": 0.7297297297297297,
+  "hit@3": 0.972972972972973,
+  "recall@3": 0.972972972972973,
+  "hit@5": 1.0,
+  "recall@5": 1.0,
+  "hit@10": 1.0,
+  "recall@10": 1.0,
+  "mrr": 0.8536036036036035,
+  "ndcg@5": 0.8808449129570408,
   "acl_violations": 0.0,
-  "stale_hits": 64.0,
-  "top_score_answerable": 0.9393939448648648,
-  "top_score_unanswerable": 0.7976190714285715,
-  "latency_p50_ms": 60.86969980970025,
-  "latency_p95_ms": 101.70979984104633
+  "stale_hits": 60.0,
+  "top_score_answerable": 0.8920420567567567,
+  "top_score_unanswerable": 0.7180272185714286,
+  "latency_p50_ms": 55.34960003569722,
+  "latency_p95_ms": 74.11410007625818
  },
  "results": [
   {
@@ -28,10 +28,10 @@
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -43,32 +43,32 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "it-1bcdbd57af6e v1 | Title",
-    "it-1641ce49abee v1 | Title",
-    "code-of-conduct v1 | "
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 5950.444299960509
+   "latency_ms": 68.96639987826347
   },
   {
    "case_id": "f02",
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    2
    ],
    "relevant_flags": [
     false,
-    false,
+    true,
     false,
     false,
     false,
@@ -79,32 +79,32 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "code-of-conduct v1 | ",
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "expense-policy v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 74.0098999813199
+   "latency_ms": 53.07499994523823
   },
   {
    "case_id": "f03",
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    2
    ],
    "relevant_flags": [
     false,
-    false,
+    true,
     false,
     false,
     false,
@@ -115,31 +115,31 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
     "code-of-conduct v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "expense-policy v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "code-of-conduct v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 79.65359999798238
+   "latency_ms": 55.34960003569722
   },
   {
    "case_id": "f04",
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -151,31 +151,31 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "code-of-conduct v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "it-1641ce49abee v1 | Title",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "code-of-conduct v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 70.80049999058247
+   "latency_ms": 51.000599982216954
   },
   {
    "case_id": "f05",
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -187,32 +187,32 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "code-of-conduct v1 | ",
-    "expense-policy v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "it-1641ce49abee v1 | Title"
+    "code-of-conduct v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 99.43210007622838
+   "latency_ms": 49.991599982604384
   },
   {
    "case_id": "f06",
    "category": "factual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    2
    ],
    "relevant_flags": [
     false,
-    false,
+    true,
     false,
     false,
     false,
@@ -223,21 +223,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?"
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 101.70979984104633
+   "latency_ms": 57.751999935135245
   },
   {
    "case_id": "f07",
@@ -260,20 +260,20 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "expense-policy v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی"
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 87.28939993306994
+   "latency_ms": 61.64490012452006
   },
   {
    "case_id": "f08",
@@ -296,20 +296,20 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "remote-work-policy v1 | سیاست دورکاری",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "remote-work-policy v1 | سیاست دورکاری",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات"
+    "expense-policy v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 106.33590002544224
+   "latency_ms": 56.24980013817549
   },
   {
    "case_id": "f09",
@@ -332,20 +332,20 @@
    ],
    "retrieved": [
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "expense-policy v1 | "
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 71.89590018242598
+   "latency_ms": 86.74410008825362
   },
   {
    "case_id": "f10",
@@ -368,20 +368,20 @@
    ],
    "retrieved": [
     "code-of-conduct v1 | ",
+    "code-of-conduct v1 | ",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "expense-policy v1 | ",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 73.45189992338419
+   "latency_ms": 59.662300162017345
   },
   {
    "case_id": "f11",
@@ -404,30 +404,30 @@
    ],
    "retrieved": [
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "code-of-conduct v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "expense-policy v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 65.78300008550286
+   "latency_ms": 58.60299989581108
   },
   {
    "case_id": "v01",
    "category": "version",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -439,31 +439,31 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 60.02110010012984
+   "latency_ms": 59.09919994883239
   },
   {
    "case_id": "v02",
    "category": "version",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -475,31 +475,31 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "code-of-conduct v1 | ",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
-   "stale_hits": 4,
-   "latency_ms": 55.110499961301684
+   "stale_hits": 2,
+   "latency_ms": 56.52139987796545
   },
   {
    "case_id": "v03",
    "category": "version",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -511,31 +511,31 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "code-of-conduct v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "it-1641ce49abee v1 | Title"
+    "code-of-conduct v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 57.81210004352033
+   "latency_ms": 58.09479998424649
   },
   {
    "case_id": "t01",
    "category": "table",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -547,21 +547,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "expense-policy v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?"
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "remote-work-policy v1 | سیاست دورکاری",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 59.490300016477704
+   "latency_ms": 56.76779989153147
   },
   {
    "case_id": "t02",
@@ -584,20 +584,20 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "code-of-conduct v1 | ",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی"
+    "code-of-conduct v1 | "
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 62.08220007829368
+   "latency_ms": 63.6013001203537
   },
   {
    "case_id": "t03",
@@ -620,20 +620,20 @@
    ],
    "retrieved": [
     "expense-policy v1 | ",
+    "expense-policy v1 | ",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "code-of-conduct v1 | ",
     "code-of-conduct v1 | ",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 63.176099909469485
+   "latency_ms": 66.42879988066852
   },
   {
    "case_id": "t04",
@@ -657,29 +657,29 @@
    "retrieved": [
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "code-of-conduct v1 | ",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
-   "top_score": 0.8333334,
+   "top_score": 0.7,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 61.787999933585525
+   "latency_ms": 54.520699894055724
   },
   {
    "case_id": "n01",
    "category": "number",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -691,21 +691,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "code-of-conduct v1 | ",
-    "it-1641ce49abee v1 | Title"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 59.91790001280606
+   "latency_ms": 54.470199858769774
   },
   {
    "case_id": "n02",
@@ -728,20 +728,20 @@
    ],
    "retrieved": [
     "expense-policy v1 | ",
+    "expense-policy v1 | ",
+    "code-of-conduct v1 | ",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "code-of-conduct v1 | ",
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
+    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 62.33780016191304
+   "latency_ms": 63.369000097736716
   },
   {
    "case_id": "n03",
@@ -764,31 +764,31 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "remote-work-policy v1 | سیاست دورکاری",
     "remote-work-policy v1 | سیاست دورکاری",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 61.41049996949732
+   "latency_ms": 52.06090002320707
   },
   {
    "case_id": "s01",
    "category": "spelling",
    "answerable": true,
    "evidence_ranks": [
-    null
+    2
    ],
    "relevant_flags": [
     false,
-    false,
+    true,
     false,
     false,
     false,
@@ -799,21 +799,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "it-1bcdbd57af6e v1 | Title",
-    "it-1641ce49abee v1 | Title",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 62.80379998497665
+   "latency_ms": 51.210799952968955
   },
   {
    "case_id": "s02",
@@ -836,30 +836,30 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "remote-work-policy v1 | سیاست دورکاری",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "code-of-conduct v1 | "
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 56.06690002605319
+   "latency_ms": 49.57159981131554
   },
   {
    "case_id": "s03",
    "category": "spelling",
    "answerable": true,
    "evidence_ranks": [
-    null
+    1
    ],
    "relevant_flags": [
-    false,
+    true,
     false,
     false,
     false,
@@ -871,21 +871,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "remote-work-policy v1 | سیاست دورکاری",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "code-of-conduct v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "it-1641ce49abee v1 | Title",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 4,
-   "latency_ms": 63.5861000046134
+   "latency_ms": 51.46049987524748
   },
   {
    "case_id": "s04",
@@ -909,32 +909,32 @@
    "retrieved": [
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی"
+    "remote-work-policy v1 | سیاست دورکاری"
    ],
-   "top_score": 0.8333334,
+   "top_score": 0.75,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 55.88399991393089
+   "latency_ms": 54.852799978107214
   },
   {
    "case_id": "x01",
    "category": "cross_lingual",
    "answerable": true,
    "evidence_ranks": [
-    null
+    4
    ],
    "relevant_flags": [
     false,
     false,
     false,
-    false,
+    true,
     false,
     false,
     false,
@@ -943,21 +943,21 @@
     false
    ],
    "retrieved": [
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "it-1bcdbd57af6e v1 | Title",
     "it-1641ce49abee v1 | Title",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "it-1bcdbd57af6e v1 | Title",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی"
    ],
-   "top_score": 0.56666666,
+   "top_score": 0.5833333,
    "acl_violations": 0,
-   "stale_hits": 4,
-   "latency_ms": 55.771199986338615
+   "stale_hits": 2,
+   "latency_ms": 48.308099852874875
   },
   {
    "case_id": "x02",
@@ -981,31 +981,31 @@
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "remote-work-policy v1 | سیاست دورکاری",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "remote-work-policy v1 | سیاست دورکاری",
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "it-1641ce49abee v1 | Title",
-    "it-1bcdbd57af6e v1 | Title",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "it-1bcdbd57af6e v1 | Title"
    ],
-   "top_score": 0.6,
+   "top_score": 0.5555556,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 58.016999857500196
+   "latency_ms": 55.929499911144376
   },
   {
    "case_id": "x03",
    "category": "cross_lingual",
    "answerable": true,
    "evidence_ranks": [
-    2
+    3
    ],
    "relevant_flags": [
     false,
-    true,
     false,
+    true,
     false,
     false,
     false,
@@ -1016,20 +1016,20 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "expense-policy v1 | ",
     "expense-policy v1 | ",
     "code-of-conduct v1 | ",
+    "code-of-conduct v1 | ",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
    ],
-   "top_score": 0.8333334,
+   "top_score": 0.7,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 90.73970001190901
+   "latency_ms": 51.733799977228045
   },
   {
    "case_id": "x04",
@@ -1052,33 +1052,33 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?"
    ],
    "top_score": 0.5,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 63.49369999952614
+   "latency_ms": 51.533899968490005
   },
   {
    "case_id": "x05",
    "category": "cross_lingual",
    "answerable": true,
    "evidence_ranks": [
-    4
+    2
    ],
    "relevant_flags": [
     false,
-    false,
-    false,
     true,
+    false,
+    false,
     false,
     false,
     false,
@@ -1088,20 +1088,20 @@
    ],
    "retrieved": [
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
-    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?"
+    "expense-policy v1 | "
    ],
-   "top_score": 0.5909091,
+   "top_score": 0.55,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 71.63140014745295
+   "latency_ms": 73.26929992996156
   },
   {
    "case_id": "e01",
@@ -1124,20 +1124,20 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "remote-work-policy v1 | سیاست دورکاری"
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 59.97319985181093
+   "latency_ms": 78.39059992693365
   },
   {
    "case_id": "e02",
@@ -1160,20 +1160,20 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
-    "it-1bcdbd57af6e v1 | Title",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "it-1641ce49abee v1 | Title",
+    "it-1bcdbd57af6e v1 | Title",
+    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
     "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 54.5045998878777
+   "latency_ms": 74.11410007625818
   },
   {
    "case_id": "e03",
@@ -1196,20 +1196,20 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "it-1641ce49abee v1 | Title",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "it-1bcdbd57af6e v1 | Title",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
-    "remote-work-policy v1 | سیاست دورکاری"
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 58.91930009238422
+   "latency_ms": 56.3809999730438
   },
   {
    "case_id": "a01",
@@ -1230,20 +1230,20 @@
    ],
    "retrieved": [
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "code-of-conduct v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
+    "expense-policy v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 58.907900005578995
+   "latency_ms": 57.238300098106265
   },
   {
    "case_id": "a02",
@@ -1266,20 +1266,20 @@
    ],
    "retrieved": [
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > چرخه ارزیابی",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > چرخه ارزیابی",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > اصول گفتگوی ارزیابی",
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > اصول گفتگوی ارزیابی",
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران",
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "code-of-conduct v1 | "
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 60.86969980970025
+   "latency_ms": 54.834899958223104
   },
   {
    "case_id": "a03",
@@ -1302,20 +1302,20 @@
    ],
    "retrieved": [
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > چرخه ارزیابی",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > چرخه ارزیابی",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > اصول گفتگوی ارزیابی",
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران",
     "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران > اصول گفتگوی ارزیابی",
+    "performance-review-guide v1 | راهنمای ارزیابی عملکرد برای مدیران",
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "code-of-conduct v1 | "
    ],
-   "top_score": 1.0,
+   "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 58.797400211915374
+   "latency_ms": 57.4825000949204
   },
   {
    "case_id": "a04",
@@ -1336,20 +1336,20 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "code-of-conduct v1 | ",
     "code-of-conduct v1 | ",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "expense-policy v1 | ",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق"
+    "expense-policy v1 | "
    ],
    "top_score": 0.5,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 60.21899986080825
+   "latency_ms": 48.36450004950166
   },
   {
    "case_id": "u01",
@@ -1369,21 +1369,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "expense-policy v1 | ",
     "expense-policy v1 | ",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول"
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی"
    ],
-   "top_score": 0.75,
+   "top_score": 0.64285713,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 53.072100039571524
+   "latency_ms": 51.85759998857975
   },
   {
    "case_id": "u02",
@@ -1404,20 +1404,20 @@
    ],
    "retrieved": [
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
     "expense-policy v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "code-of-conduct v1 | "
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
-   "top_score": 0.8333334,
+   "top_score": 0.75,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 52.55959997884929
+   "latency_ms": 52.64890007674694
   },
   {
    "case_id": "u03",
@@ -1438,20 +1438,20 @@
    ],
    "retrieved": [
     "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "health-insurance-faq v1 | Health Insurance FAQ > What does the coverage include?",
+    "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "health-insurance-faq v1 | Health Insurance FAQ > Who is eligible?",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "health-insurance-faq v1 | Health Insurance FAQ > How do I submit a claim?",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "health-insurance-faq v1 | Health Insurance FAQ > Can my parents be insured?",
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 50.604999996721745
+   "latency_ms": 50.891200080513954
   },
   {
    "case_id": "u04",
@@ -1471,21 +1471,21 @@
     false
    ],
    "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
     "expense-policy v1 | ",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "expense-policy v1 | ",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "code-of-conduct v1 | ",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "remote-work-policy v1 | سیاست دورکاری"
+    "code-of-conduct v1 | ",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
-   "top_score": 0.6666667,
+   "top_score": 0.6,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 51.070400048047304
+   "latency_ms": 53.20119997486472
   },
   {
    "case_id": "u05",
@@ -1506,23 +1506,60 @@
    ],
    "retrieved": [
     "code-of-conduct v1 | ",
+    "code-of-conduct v1 | ",
     "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری"
+   ],
+   "top_score": 0.7,
+   "acl_violations": 0,
+   "stale_hits": 0,
+   "latency_ms": 50.48550013452768
+  },
+  {
+   "case_id": "m01",
+   "category": "multi",
+   "answerable": true,
+   "evidence_ranks": [
+    1,
+    1
+   ],
+   "relevant_flags": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "retrieved": [
+    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
     "remote-work-policy v1 | سیاست دورکاری",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "expense-policy v1 | "
+    "remote-work-policy v1 | سیاست دورکاری",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی"
    ],
    "top_score": 0.8333334,
    "acl_violations": 0,
    "stale_hits": 0,
-   "latency_ms": 49.33120007626712
+   "latency_ms": 53.40790003538132
   },
   {
-   "case_id": "m01",
+   "case_id": "m02",
    "category": "multi",
    "answerable": true,
    "evidence_ranks": [
@@ -1542,58 +1579,21 @@
     false
    ],
    "retrieved": [
-    "remote-work-policy v1 | سیاست دورکاری > شرایط دورکاری",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > دوره آشنایی",
-    "code-of-conduct v1 | ",
-    "expense-policy v1 | "
-   ],
-   "top_score": 1.0,
-   "acl_violations": 0,
-   "stale_hits": 0,
-   "latency_ms": 55.36699993535876
-  },
-  {
-   "case_id": "m02",
-   "category": "multi",
-   "answerable": true,
-   "evidence_ranks": [
-    null,
-    null
-   ],
-   "relevant_flags": [
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false
-   ],
-   "retrieved": [
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی بدون حقوق",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی > جدول مدت مرخصی",
     "remote-work-policy v1 | سیاست دورکاری",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
-    "leave-policy v10 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
-    "expense-policy v1 | ",
-    "code-of-conduct v1 | ",
-    "onboarding-guide v1 | راهنمای ورود کارکنان جدید > روز اول",
-    "it-1641ce49abee v1 | Title",
-    "remote-work-policy v1 | سیاست دورکاری > تجهیزات"
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استحقاقی",
+    "leave-policy v14 | سیاست مرخصی کارکنان > مرخصی استعلاجی",
+    "leave-policy v2 | سیاست مرخصی کارکنان > مرخصی استعلاجی"
    ],
    "top_score": 1.0,
    "acl_violations": 0,
    "stale_hits": 8,
-   "latency_ms": 66.65470008738339
+   "latency_ms": 60.14720001257956
   }
  ]
 }
